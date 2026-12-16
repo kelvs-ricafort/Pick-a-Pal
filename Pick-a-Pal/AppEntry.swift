@@ -1,5 +1,5 @@
 //
-//  Pick_a_PalApp.swift
+//  AppEntry.swift
 //  Pick-a-Pal
 //
 //  Created by Kelvin Ricafort on 12/16/26.
@@ -8,10 +8,10 @@
 import SwiftUI
 
 @main
-struct Pick_a_PalApp: App {
+struct AppEntry: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            MainView()
         }
     }
 }
