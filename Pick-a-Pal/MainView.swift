@@ -10,9 +10,12 @@ import SwiftUI
 struct MainView: View {
     @State private var names: [String] = ["Elisha", "Andre", "Jasmine", "Po-Chun"]
     @State private var nameToAdd = ""
+    @State private var pickedName = ""
     
     var body: some View {
         VStack {
+            Text(pickedName.isEmpty ? " " : pickedName)
+            
             List {
                 ForEach(names, id: \.description) { name in
                     Text(name)
@@ -26,6 +29,16 @@ struct MainView: View {
                         nameToAdd = ""
                     }
                 }
+            
+            Divider()
+            
+            Button("Pick Random Name") {
+                if let randomName = names.randomElement() {
+                    pickedName = randomName
+                } else {
+                    pickedName = ""
+                }
+            }
         }
         .padding()
     }
