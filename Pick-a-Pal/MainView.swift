@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MainView: View {
     @State private var names: [String] = ["Elisha", "Andre", "Jasmine", "Po-Chun"]
+    @State private var nameToAdd = ""
     
     var body: some View {
         VStack {
@@ -17,6 +18,14 @@ struct MainView: View {
                     Text(name)
                 }
             }
+            TextField("Add Name(s)", text: $nameToAdd)
+                .autocorrectionDisabled()
+                .onSubmit {
+                    if !nameToAdd.isEmpty {
+                        names.append(nameToAdd)
+                        nameToAdd = ""
+                    }
+                }
         }
         .padding()
     }
