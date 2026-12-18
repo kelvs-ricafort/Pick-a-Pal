@@ -13,6 +13,9 @@ struct MainView: View {
     @State private var pickedName = ""
     @State private var shouldRemovePickedName = false
     
+    // Stores the saved list of names
+    @State private var savedNames: [String] = []
+    
     var body: some View {
         VStack {
             VStack(spacing: 8) {
@@ -39,10 +42,13 @@ struct MainView: View {
             TextField("Add Name(s)", text: $nameToAdd)
                 .autocorrectionDisabled()
                 .onSubmit {
-                    if !nameToAdd.isEmpty {
-                        names.append(nameToAdd)
-                        nameToAdd = ""
+                    // Remove leading and trailing whitespace
+                    let trimmedName = nameToAdd.trimmingCharacters(in: .whitespacesAndNewlines)
+                    // Add only non-empty, unique names
+                    if !trimmedName.isEmpty && !names.contains(trimmedName) {
+                        names.append(trimmedName)
                     }
+                    nameToAdd = ""
                 }
             
             Divider()
@@ -68,6 +74,22 @@ struct MainView: View {
             }
             .buttonStyle(.borderedProminent)
             .font(.title2)
+            
+            Divider()
+            
+            // Save and load buttons
+            HStack {
+                Button("Save List") {
+                    savedNames = names
+                }
+                .buttonStyle(.bordered)
+                
+                Button("Load List") {
+                    names = savedNames
+                    pickedName = ""
+                }
+                .buttonStyle(.bordered)
+            }
         }
         .padding()
     }
